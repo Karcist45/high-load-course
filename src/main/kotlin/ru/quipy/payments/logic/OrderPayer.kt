@@ -66,7 +66,7 @@ class OrderPayer(
 
     val retryAfterMillis: Long = Duration.ofSeconds(1).toMillis() / accountRateLimit
 
-    val threads: Int = maxOf(parallelRequests, accountRateLimit)
+    val threads: Int = minOf(maxOf(parallelRequests, accountRateLimit), Runtime.getRuntime().availableProcessors())
 
     init {
         logger.info(
